@@ -4,6 +4,17 @@ How much does location improve listing-price predictions after accounting for pr
 
 [Download the full HTML report](report/report.html) and open it in a browser, or inspect the [results table](output/tables/report_dic_heldout_model_comparison.csv) and [selected model](models/m2_heteroskedastic_state_sigma.jags) directly on GitHub.
 
+## Problem
+
+Listing prices depend on both the property and its location. The question is how much state and ZIP-code information improves price predictions once living area, lot size, bedrooms, bathrooms and listing status are accounted for, and whether the predictive uncertainty is well calibrated on held-out listings.
+
+## Data
+
+- **Source:** version 25 of the [USA Real Estate Dataset](https://www.kaggle.com/datasets/ahmedshahriarsakib/usa-real-estate-dataset) on Kaggle. The CSV is not redistributed here; see [Reproduce the analysis](#reproduce-the-analysis).
+- **Cleaning:** 2,226,382 raw rows, 1,605,398 with valid core fields, 1,360,626 with lot size ([row accounting](output/tables/report_cleaning_sampling_row_accounting.csv)).
+- **Sample:** 18,000 listings, 30 per state–ZIP group across 25 states and 600 groups, frozen into 14,400 training and 3,600 held-out listings.
+- **Variables:** target log listing price; predictors log living area, log(1 + lot size in acres), bedrooms, bathrooms and listing status.
+
 ## Results
 
 All models use the same frozen split: 14,400 training listings and 3,600 held-out listings. RMSE and MAE are measured on the standardized log listing-price scale. Coverage is the share of held-out observations inside the nominal 95% posterior predictive intervals.
